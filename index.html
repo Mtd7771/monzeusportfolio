@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moussa Thiam Diaw - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --secondary: #2e7d32;
+            --accent: #ff6b35;
+            --light: #f8f9fa;
+            --dark: #1a1a1a;
+            --text: #2c3e50;
+            --gray: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--light);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 1rem 0;
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 8rem 2rem 4rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(30deg, rgba(30, 58, 95, 0.03) 12%, transparent 12.5%, transparent 87%, rgba(30, 58, 95, 0.03) 87.5%, rgba(30, 58, 95, 0.03)),
+                linear-gradient(150deg, rgba(30, 58, 95, 0.03) 12%, transparent 12.5%, transparent 87%, rgba(30, 58, 95, 0.03) 87.5%, rgba(30, 58, 95, 0.03)),
+                linear-gradient(30deg, rgba(30, 58, 95, 0.03) 12%, transparent 12.5%, transparent 87%, rgba(30, 58, 95, 0.03) 87.5%, rgba(30, 58, 95, 0.03));
+            background-size: 80px 140px;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .hero .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            animation: fadeInLeft 1s ease;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content .tagline {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 20px rgba(30, 58, 95, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(30, 58, 95, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInRight 1s ease;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-image .image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image .image-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        .hero-image .accent-shape {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            border-radius: 50%;
+            top: -50px;
+            right: -50px;
+            z-index: -1;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--accent);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        #about {
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .value-item {
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 15px;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .value-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .value-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Formation Section */
+        #formation {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        #formation .section-title {
+            color: white;
+        }
+
+        #formation .section-title::after {
+            background: white;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            animation: fadeIn 1s ease;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+            text-align: left;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-right: auto;
+            text-align: right;
+        }
+
+        .timeline-content {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            width: 45%;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 5px solid rgba(255,255,255,0.3);
+            top: 0;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content .degree {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .timeline-content .details {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        /* Experience Section */
+        #experience {
+            background: white;
+        }
+
+        .experience-grid {
+            display: grid;
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .experience-card {
+            background: linear-gradient(135deg, var(--light) 0%, white 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border-left: 5px solid var(--secondary);
+            box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            animation: fadeIn 1s ease;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+        }
+
+        .experience-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-card .company {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .experience-card .period {
+            color: var(--gray);
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        .experience-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .experience-card li {
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+            position: relative;
+            color: var(--text);
+        }
+
+        .experience-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Skills Section */
+        #competences {
+            background: var(--dark);
+            color: white;
+        }
+
+        #competences .section-title {
+            color: white;
+        }
+
+        #competences .section-title::after {
+            background: var(--accent);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-category {
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            animation: fadeIn 1s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .skill-category h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .languages {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+
+        .language-item strong {
+            color: var(--accent);
+        }
+
+        /* Leadership Section */
+        #leadership {
+            background: white;
+        }
+
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .leadership-card {
+            background: linear-gradient(135deg, var(--secondary) 0%, #1b5e20 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            animation: fadeIn 1s ease;
+        }
+
+        .leadership-card:hover {
+            transform: translateY(-10px) rotate(-2deg);
+        }
+
+        .leadership-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .leadership-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: linear-gradient(135deg, #1e3a5f 0%, #0f2137 100%);
+            color: white;
+        }
+
+        #contact .section-title {
+            color: white;
+        }
+
+        #contact .section-title::after {
+            background: var(--accent);
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-content p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+        }
+
+        .contact-item .icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-content {
+                width: 100%;
+                text-align: left !important;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-icon {
+                left: 20px;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hide mobile menu toggle by default */
+        .mobile-menu-toggle {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                cursor: pointer;
+                color: var(--primary);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">MTD</a>
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul id="navMenu">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#formation">Formation</a></li>
+                <li><a href="#experience">Expérience</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#leadership">Leadership</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Moussa Thiam Diaw</h1>
+                <p class="subtitle">Assistant Manager | Management du sport & digital</p>
+                <p class="tagline">Étudiant en Master STAPS – Administration Internationale du Sport, passionné par la gestion, la communication et le digital.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary" onclick="downloadCV()">📄 Télécharger mon CV</a>
+                    <a href="#contact" class="btn btn-secondary">📩 Me contacter</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-wrapper">
+                    <img src="agent.jpg" alt="Moussa Thiam Diaw">
+                </div>
+                <div class="accent-shape"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">À propos de moi</h2>
+            <div class="about-grid">
+                <div class="about-content">
+                    <p><strong>Mon parcours :</strong></p>
+                    <p>Titulaire d'une <strong>Licence en Management (Marketing)</strong> et actuellement en <strong>Master STAPS – Administration Internationale du Sport</strong> à l'Université de Lille, je combine expertise académique et compétences techniques acquises lors de ma formation en <strong>Développement Web Full Stack</strong> chez GoMyCode.</p>
+                    
+                    <p><strong>Mon objectif :</strong></p>
+                    <p>Je recherche activement un <strong>stage en gestion sportive</strong> pour contribuer à la performance organisationnelle et mettre mes compétences au service de projets ambitieux et stratégiques.</p>
+                    
+                    <p>Ce qui me distingue, c'est ma capacité à faire le pont entre <strong>sport</strong>, <strong>management</strong> et <strong>digital</strong> – trois univers qui se rejoignent dans la création de stratégies innovantes et efficaces.</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--primary); font-size: 1.8rem; margin-bottom: 2rem;">Mes valeurs</h3>
+                    <div class="values-grid">
+                        <div class="value-item">
+                            <h3>🎯 Leadership</h3>
+                            <p>Capacité à guider et inspirer les équipes vers l'excellence</p>
+                        </div>
+                        <div class="value-item">
+                            <h3>⚡ Discipline sportive</h3>
+                            <p>Rigueur et détermination héritées de mon parcours athlétique</p>
+                        </div>
+                        <div class="value-item">
+                            <h3>🔄 Adaptabilité</h3>
+                            <p>Flexibilité face aux défis et aux environnements changeants</p>
+                        </div>
+                        <div class="value-item">
+                            <h3>📊 Esprit d'analyse</h3>
+                            <p>Approche stratégique basée sur les données et les insights</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formation Section -->
+    <section id="formation">
+        <div class="container">
+            <h2 class="section-title">Formation</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon">🎓</div>
+                    <div class="timeline-content">
+                        <h3>Master STAPS</h3>
+                        <p class="degree">Administration Internationale du Sport</p>
+                        <p class="details">
+                            <strong>Université de Lille, France</strong><br>
+                            Sept. 2025 – Présent<br>
+                            Formation avancée en gestion sportive internationale, stratégie organisationnelle et administration d'événements sportifs.
+                        </p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">🎓</div>
+                    <div class="timeline-content">
+                        <h3>Licence en Management</h3>
+                        <p class="degree">Spécialité Marketing</p>
+                        <p class="details">
+                            Formation complète en stratégies marketing, gestion commerciale et développement business.
+                        </p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">💻</div>
+                    <div class="timeline-content">
+                        <h3>Formation Développement Web Full Stack</h3>
+                        <p class="degree">GoMyCode, Sénégal</p>
+                        <p class="details">
+                            Juin 2025<br>
+                            <strong>Technologies maîtrisées :</strong> HTML5, CSS3, JavaScript, React, Git, GitHub<br>
+                            Formation intensive axée sur le développement d'applications web modernes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">Expériences professionnelles</h2>
+            <div class="experience-grid">
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <div>
+                            <h3>Rédacteur Web</h3>
+                            <p class="company">Agence de Communication Massada</p>
+                        </div>
+                        <p class="period">Août – Oct. 2024</p>
+                    </div>
+                    <ul>
+                        <li>Conception d'affiches promotionnelles pour Afritalex et FAMAfrica, renforçant leur visibilité et leur impact marketing</li>
+                        <li>Rédaction d'articles spécialisés sur les stratégies de communication et marketing digital</li>
+                        <li>Production de voix-off et contenus vidéo promotionnels pour diverses campagnes clients</li>
+                        <li>Collaboration étroite avec l'équipe créative pour garantir la cohérence de la communication de marque</li>
+                    </ul>
+                </div>
+
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <div>
+                            <h3>Assistant Gestion de Formation</h3>
+                            <p class="company">TotalEnergies, Sénégal</p>
+                        </div>
+                        <p class="period">Juil. – Août 2023</p>
+                    </div>
+                    <ul>
+                        <li>Suivi rigoureux des inscriptions aux programmes de formation en sécurité pour l'ensemble du personnel</li>
+                        <li>Gestion et mise à jour des bases de données employés avec précision</li>
+                        <li>Coordination des opérations administratives liées aux formations internes</li>
+                        <li>Support logistique pour l'organisation et le déploiement des sessions de formation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="competences">
+        <div class="container">
+            <h2 class="section-title">Compétences</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>💼 Compétences Interpersonnelles</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Communication Multicanal</span>
+                        <span class="skill-tag">Rédaction Web</span>
+                        <span class="skill-tag">Gestion de Projet</span>
+                        <span class="skill-tag">Leadership</span>
+                        <span class="skill-tag">Adaptabilité</span>
+                        <span class="skill-tag">Analyse de Données</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>⚙️ Logiciels & Outils</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MS Office</span>
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">SAGE100</span>
+                        <span class="skill-tag">Zoom</span>
+                        <span class="skill-tag">Teams</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>💻 Développement Web</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">CSS3</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">GitHub</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🌍 Langues</h3>
+                    <div class="languages">
+                        <div class="language-item">
+                            <span>Français</span>
+                            <strong>Natif</strong>
+                        </div>
+                        <div class="language-item">
+                            <span>Wolof</span>
+                            <strong>Natif</strong>
+                        </div>
+                        <div class="language-item">
+                            <span>Anglais</span>
+                            <strong>Intermédiaire</strong>
+                        </div>
+                        <div class="language-item">
+                            <span>Espagnol</span>
+                            <strong>Intermédiaire</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section id="leadership">
+        <div class="container">
+            <h2 class="section-title">Leadership & Engagement</h2>
+            <div class="leadership-grid">
+                <div class="leadership-card">
+                    <div class="icon">⚽</div>
+                    <h3>Football</h3>
+                    <p>Dakar Sacré-Cœur FC</p>
+                    <p>Expérience en équipe compétitive développant esprit d'équipe et performance collective</p>
+                </div>
+
+                <div class="leadership-card">
+                    <div class="icon">🏃</div>
+                    <h3>Athlétisme</h3>
+                    <p>AS Douanes</p>
+                    <p>Pratique du 100m et saut en hauteur, discipline exigeant rigueur et dépassement de soi</p>
+                </div>
+
+                <div class="leadership-card">
+                    <div class="icon">🎯</div>
+                    <h3>Engagement Étudiant</h3>
+                    <p>Bureau Étudiants - Division Sports</p>
+                    <p>Membre actif contribuant à l'organisation d'événements sportifs et à la dynamique étudiante</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; text-align: center;">
+                <h3 style="color: var(--primary); font-size: 1.8rem; margin-bottom: 1.5rem;">Centres d'Intérêt</h3>
+                <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                    <div style="background: var(--light); padding: 1.5rem 2.5rem; border-radius: 50px; font-size: 1.1rem;">
+                        💡 Technologies Digitales
+                    </div>
+                    <div style="background: var(--light); padding: 1.5rem 2.5rem; border-radius: 50px; font-size: 1.1rem;">
+                        📱 Communication Numérique
+                    </div>
+                    <div style="background: var(--light); padding: 1.5rem 2.5rem; border-radius: 50px; font-size: 1.1rem;">
+                        🚀 Développement Personnel
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Me Contacter</h2>
+            <div class="contact-content">
+                <p>N'hésitez pas à me contacter pour discuter d'opportunités de stage, de collaboration ou simplement pour échanger sur nos passions communes !</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="icon">📧</div>
+                        <p><strong>Email</strong></p>
+                        <a href="mailto:diawthiam28@gmail.com">diawthiam28@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">📱</div>
+                        <p><strong>Téléphone</strong></p>
+                        <a href="tel:+33769943577">+33 7 69 94 35 77</a>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">📍</div>
+                        <p><strong>Localisation</strong></p>
+                        <p>Lille, France</p>
+                    </div>
+                </div>
+
+                <div class="hero-buttons" style="justify-content: center; margin-top: 2rem;">
+                    <a href="#" class="btn btn-primary" onclick="downloadCV()">📄 Télécharger mon CV</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Moussa Thiam Diaw. Tous droits réservés.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.7;">Conçu avec passion 💚</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('navMenu').classList.remove('active');
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // Download CV function
+        function downloadCV() {
+            // This will trigger download of the CV
+            const link = document.createElement('a');
+            link.href = 'cv_moussa_diaw.pdf';
+            link.download = 'CV_Moussa_Thiam_Diaw.pdf';
+            link.click();
+        }
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 2px 30px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.05)';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.timeline-item, .experience-card, .skill-category, .leadership-card, .value-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
